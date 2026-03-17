@@ -1,0 +1,160 @@
+.controlModeState{
+  position: relative;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  opacity: 0;
+  animation: controlScreenIn 360ms ease-out forwards;
+}
+
+@keyframes controlScreenIn{
+  from{ opacity: 0; }
+  to{ opacity: 1; }
+}
+
+/* subtile Schließung des alten Raums */
+.controlModeState::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0.10;
+  pointer-events: none;
+  animation: controlRoomSettle 380ms linear forwards;
+}
+
+@keyframes controlRoomSettle{
+  from{ opacity: 0.10; }
+  to{ opacity: 0; }
+}
+
+.controlHeader{
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: auto;
+  text-align: center;
+
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+
+  color: #AFAFAF;
+  opacity: 1;
+  user-select: none;
+  pointer-events: none;
+
+  animation: controlHeaderRelease 320ms ease-out forwards;
+}
+
+@keyframes controlHeaderRelease{
+  from{
+    opacity: 1;
+    letter-spacing: 4px;
+  }
+  to{
+    opacity: 0.58;
+    letter-spacing: 5px;
+  }
+}
+
+.controlCenter{
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-8);
+  transform: translateY(-8px);
+  user-select: none;
+  pointer-events: none;
+}
+
+.controlMain{
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.92);
+
+  opacity: 0;
+  animation: controlMainAppear 420ms ease-out 180ms forwards;
+}
+
+@keyframes controlMainAppear{
+  from{
+    opacity: 0;
+  }
+  to{
+    opacity: 1;
+  }
+}
+
+.controlSub{
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--text-12);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+
+  opacity: 0;
+  animation:
+    controlSubAppear 420ms ease-out 240ms forwards,
+    controlSubBreath 5s ease-in-out 900ms infinite;
+}
+
+@keyframes controlSubAppear{
+  from{ opacity: 0; }
+  to{ opacity: 0.55; }
+}
+
+@keyframes controlSubBreath{
+  0%{ opacity: 0.55; }
+  50%{ opacity: 0.50; }
+  100%{ opacity: 0.55; }
+}
+
+.controlBottom{
+  position: absolute;
+  bottom: calc(80px + env(safe-area-inset-bottom));
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.proceedText{
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--text-12);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.60);
+  cursor: pointer;
+  transition: none;
+}
+
+@media (hover: hover){
+  .proceedText:hover{
+    color: rgba(255,255,255,0.60);
+  }
+}
+
+.controlLockLayer{
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  pointer-events: all;
+}

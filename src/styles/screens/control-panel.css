@@ -1,0 +1,349 @@
+/* =========================================================
+   START SCREEN — CONTROL / STOP
+   Reduziertes physisches Interface
+   ========================================================= */
+
+.startScreen{
+  position:relative;
+  min-height:100svh;
+  overflow:hidden;
+  background:
+    radial-gradient(
+      circle at 50% 92%,
+      rgba(255,255,255,0.012) 0%,
+      rgba(255,255,255,0.006) 10%,
+      rgba(0,0,0,0) 28%
+    ),
+    var(--bg);
+}
+
+.startScreen::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background:none;
+}
+
+.startCenter{
+  position:absolute;
+  inset:0;
+  z-index:1;
+}
+
+/* Titel oben aktuell bewusst rausgenommen */
+.startTitle{
+  display:none;
+}
+
+/* =========================================================
+   BUTTON BLOCK
+   ========================================================= */
+
+.startEnterBlock{
+  position:absolute;
+  left:50%;
+  bottom:calc(44px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%);
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+
+  z-index:1;
+}
+
+.startEnterLabel{
+  margin-bottom:8px;
+
+  font-family:var(--font-ui);
+  font-weight:800;
+  font-size:16px;
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+  color:#D6D6D6;
+
+  user-select:none;
+  pointer-events:none;
+}
+
+/* =========================================================
+   BUTTON WRAP — lokale Einbettung direkt um den Button
+   ========================================================= */
+
+.startEnterWrap{
+  position:relative;
+  width:164px;
+  height:164px;
+
+  display:grid;
+  place-items:center;
+}
+
+/* direkte Einlass-Mulde */
+.startEnterWrap::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  z-index:0;
+  pointer-events:none;
+
+  background:
+    radial-gradient(
+      circle at 50% 52%,
+      rgba(0,0,0,0) 54%,
+      rgba(0,0,0,0.20) 66%,
+      rgba(0,0,0,0.34) 80%,
+      rgba(0,0,0,0.42) 92%,
+      rgba(0,0,0,0) 100%
+    );
+
+  box-shadow:
+    inset -12px -14px 18px rgba(0,0,0,0.42);
+}
+
+/* dichter Kontaktschatten DIREKT unter dem Button */
+.startEnterWrap::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:122px;
+  height:122px;
+  transform:translate(-50%, -50%);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:0;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(0,0,0,0.30) 0%,
+      rgba(0,0,0,0.18) 38%,
+      rgba(0,0,0,0.08) 58%,
+      rgba(0,0,0,0) 74%
+    );
+
+  filter:none;
+  opacity:1;
+}
+/* =========================================================
+   STOP BUTTON
+   ========================================================= */
+
+.startEnter{
+  position:relative;
+  width:132px;
+  height:132px;
+
+  border:0;
+  border-radius:50%;
+  padding:0;
+
+  appearance:none;
+  -webkit-appearance:none;
+
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+
+  overflow:hidden;
+  isolation:isolate;
+  z-index:1;
+
+  background:
+    /* unruhigere, dichtere Aufladung unten rechts */
+    radial-gradient(
+      circle at 71% 75%,
+      rgba(255,92,92,0.11) 0%,
+      rgba(255,70,70,0.07) 16%,
+      rgba(255,58,58,0.03) 28%,
+      rgba(255,58,58,0) 44%
+    ),
+
+    /* stärkeres Spannungsfeld oben links */
+    radial-gradient(
+      circle at 29% 27%,
+      rgba(82,0,10,0.58) 0%,
+      rgba(82,0,10,0.34) 18%,
+      rgba(82,0,10,0.14) 34%,
+      rgba(82,0,10,0) 52%
+    ),
+
+    /* leicht unruhigerer Grundkörper */
+    linear-gradient(
+      138deg,
+      #f01a32 0%,
+      #de112b 18%,
+      #c90d24 36%,
+      #b20a1e 54%,
+      #9b0718 74%,
+      #870412 100%
+    );
+
+  box-shadow:
+    /* klarere äußere Lesbarkeit */
+    0 0 0 1px rgba(255,255,255,0.026),
+
+    /* obere Lichtkante etwas härter */
+    inset 4px 4px 5px rgba(255,255,255,0.060),
+
+    /* untere Gegenspannung kräftiger */
+    inset -11px -12px 14px rgba(28,0,4,0.44),
+
+    /* mehr innere Körperdichte */
+    inset 14px 14px 18px rgba(255,255,255,0.008),
+    inset -19px -19px 24px rgba(24,0,4,0.22),
+
+    /* weniger weich, mehr Gewicht */
+    0 10px 12px rgba(0,0,0,0.26),
+    0 18px 20px rgba(0,0,0,0.18);
+
+  transition:
+    transform 68ms cubic-bezier(.22,.85,.32,1),
+    filter 68ms cubic-bezier(.22,.85,.32,1),
+    box-shadow 68ms cubic-bezier(.22,.85,.32,1);
+}
+
+/* obere Materialführung / Formlogik */
+.startEnter::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+
+  background:
+    /* härtere obere Lichtkante */
+    radial-gradient(
+      circle at 26% 22%,
+      rgba(255,255,255,0.11) 0%,
+      rgba(255,255,255,0.070) 10%,
+      rgba(255,255,255,0.028) 18%,
+      rgba(255,255,255,0.008) 24%,
+      rgba(255,255,255,0) 32%
+    ),
+
+    /* klarere Gegenspannung unten rechts */
+    radial-gradient(
+      circle at 77% 79%,
+      rgba(0,0,0,0.18) 0%,
+      rgba(0,0,0,0.09) 16%,
+      rgba(0,0,0,0.03) 26%,
+      rgba(0,0,0,0) 38%
+    );
+
+  opacity:0.96;
+}
+
+/* Innenmulde */
+.startEnter::after{
+  content:"";
+  position:absolute;
+  inset:16px;
+  border-radius:50%;
+  pointer-events:none;
+
+  background:
+    /* Schatten direkt hinter oberer Innenlippe */
+    linear-gradient(
+      138deg,
+      rgba(28,0,4,0.34) 0%,
+      rgba(28,0,4,0.18) 18%,
+      rgba(28,0,4,0.07) 32%,
+      rgba(28,0,4,0) 46%
+    ),
+
+    /* etwas präzisere Aufhellung unten rechts */
+    radial-gradient(
+      circle at 72% 74%,
+      rgba(255,110,110,0.070) 0%,
+      rgba(255,110,110,0.026) 20%,
+      rgba(255,110,110,0) 46%
+    ),
+
+    /* dichterer Muldenkörper */
+    linear-gradient(
+      138deg,
+      rgba(156,6,19,0.98) 0%,
+      rgba(177,9,24,0.99) 34%,
+      rgba(195,14,31,0.99) 64%,
+      rgba(216,24,42,0.97) 100%
+    );
+
+  box-shadow:
+    /* Rand härter lesbar */
+    6px 7px 10px rgba(20,0,3,0.24),
+
+    /* konkave Tiefe dichter */
+    inset 13px 13px 16px rgba(44,0,6,0.085),
+    inset -9px -9px 11px rgba(255,255,255,0.010);
+}
+
+/* =========================================================
+   HOVER / FOCUS
+   ========================================================= */
+
+.startEnter:focus-visible{
+  outline:none;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.03),
+    inset 3px 3px 6px rgba(255,255,255,0.055),
+    inset -8px -9px 12px rgba(40,0,5,0.34),
+    inset 12px 12px 16px rgba(255,255,255,0.010),
+    inset -16px -17px 22px rgba(34,0,5,0.16),
+    0 12px 18px rgba(0,0,0,0.22),
+    0 20px 28px rgba(0,0,0,0.14),
+    0 0 0 8px rgba(255,255,255,0.03);
+}
+
+/* =========================================================
+   PRESS
+   Animation bewusst behalten
+   ========================================================= */
+
+.startEnter:active{
+  transform:scale(0.942);
+  filter:brightness(0.90);
+
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.018),
+    inset 2px 2px 3px rgba(255,255,255,0.032),
+    inset -13px -14px 16px rgba(22,0,3,0.48),
+    inset 17px 17px 20px rgba(255,255,255,0.006),
+    inset -21px -21px 26px rgba(20,0,3,0.24),
+    0 6px 8px rgba(0,0,0,0.26),
+    0 10px 12px rgba(0,0,0,0.14);
+}
+/* =========================================================
+   LABEL REACTION
+   STOP reagiert leicht mit auf den Eingriff
+   ========================================================= */
+
+.startEnterLabel{
+  transition:
+    transform 68ms cubic-bezier(.22,.85,.32,1),
+    opacity 68ms cubic-bezier(.22,.85,.32,1),
+    letter-spacing 68ms cubic-bezier(.22,.85,.32,1);
+}
+
+.startEnterBlock.isPressing .startEnterLabel{
+  transform:translateY(1px);
+  opacity:0.86;
+  letter-spacing:1.4px;
+}
+
+.startEnterBlock.isPressing .startEnter{
+  transform:scale(0.942);
+  filter:brightness(0.90);
+
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.018),
+    inset 2px 2px 3px rgba(255,255,255,0.032),
+    inset -13px -14px 16px rgba(22,0,3,0.48),
+    inset 17px 17px 20px rgba(255,255,255,0.006),
+    inset -21px -21px 26px rgba(20,0,3,0.24),
+    0 6px 8px rgba(0,0,0,0.26),
+    0 10px 12px rgba(0,0,0,0.14);
+}

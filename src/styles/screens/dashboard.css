@@ -1,0 +1,401 @@
+/* =========================================================
+   ANALYSIS (report) — 8pt system, tighter, no scroll
+   ========================================================= */
+
+.screen.dashboardScreen{
+  max-width: none;
+  min-height: 100svh;
+  overflow: hidden;
+  position: relative;
+  padding-bottom: 16px; /* <= 24, tighter */
+}
+
+/* Top-right PANEL button — text-only, subdued */
+.screen.dashboardScreen .topNavBtn{
+  position: absolute;
+  top: calc(24px + env(safe-area-inset-top));
+  right: calc(24px + env(safe-area-inset-right));
+  z-index: 20;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border-radius: 0 !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 11px !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  color: rgba(255,255,255,0.60);
+  opacity: 0.35;
+
+  cursor: pointer;
+  transition: none;
+}
+
+@media (hover: hover){
+  .screen.dashboardScreen .topNavBtn:hover{
+    color: rgba(255,255,255,0.60);
+    opacity: 0.35;
+  }
+}
+
+/* Header (parameters) */
+.dashboardScreen .analysisHeader{
+  padding-top: calc(24px + env(safe-area-inset-top));
+  padding-left: 24px;
+  padding-right: 24px;
+
+  margin-top: 32px;  /* was 24 */
+  display: grid;
+  gap: 8px;
+}
+
+.dashboardScreen .analysisTitle{
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  opacity: 0.55;
+  user-select: none;
+  pointer-events: none;
+}
+
+.dashboardScreen .analysisPeriod{
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  opacity: 0.35;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Global blocks: 16px vertical rhythm, 8/16 internal */
+.dashboardScreen .analysisBlock{
+  padding-left: 24px;
+  padding-right: 24px;
+
+  margin-top: 16px;   /* was 24 */
+  display: grid;
+  gap: 12px;          /* label → value (tight 12) */
+}
+
+/* =========================================================
+   ANALYSIS DIVIDERS
+   ========================================================= */
+
+.dashboardScreen .analysisBlock{
+  position: relative;
+}
+
+.dashboardScreen .analysisBlock + .analysisBlock{
+  margin-top: 20px;
+  padding-top: 20px;
+}
+
+.dashboardScreen .analysisBlock + .analysisBlock::before{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: rgba(255,255,255,0.06);
+}
+
+/* Divider unter dem Header (über Success Rate) */
+.dashboardScreen .analysisBlockMain{
+  position: relative;
+  margin-top: 20px;
+  padding-top: 20px;
+}
+
+.dashboardScreen .analysisBlockMain::before{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: rgba(255,255,255,0.06);
+}
+
+/* Main KPI: slightly more air, still 8pt system */
+.dashboardScreen .analysisBlockMain{
+  margin-top: 24px;   /* was 24, keep a single 24 gap after header */
+}
+
+.dashboardScreen .analysisLabel{
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  opacity: 0.55;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Main number */
+.dashboardScreen .analysisValue{
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 68px;
+  letter-spacing: 0.6px;
+  line-height: 1.0;
+  opacity: 0.92;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Success subline: lock to 12px feel */
+.dashboardScreen .analysisSub{
+  margin-top: -4px; /* tighter than before */
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  opacity: 0.35;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Secondary values */
+.dashboardScreen .analysisValueSmall{
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 0.6px;
+  line-height: 1.1;
+  opacity: 0.85;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* =========================================================
+   UNRESOLVED REPORTING — tight 8pt rhythm
+   ========================================================= */
+
+.dashboardScreen .analysisUnresolved{
+  margin-top: 16px; /* was 24 */
+}
+
+.dashboardScreen .analysisLabelRow{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dashboardScreen .analysisLabelCount{
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  opacity: 0.35;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Header → card: 8px */
+.dashboardScreen .analysisUnresolvedCard{
+  margin-top: 8px;
+  padding: 16px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: transparent;
+}
+
+.dashboardScreen .analysisUnresolvedPrimary{
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Date → details: 8px */
+.dashboardScreen .analysisUnresolvedMeta{
+  margin-top: 8px;
+
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Details → decisions: 12–16px (pick 12 for tighter) */
+.dashboardScreen .analysisDecisionRow{
+  margin-top: 12px;
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+
+  height: 48px;
+  border-top: 1px solid rgba(255,255,255,0.10);
+  border-bottom: 1px solid rgba(255,255,255,0.10);
+
+  background: transparent;
+}
+
+.dashboardScreen .analysisDecisionRow::after{
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 50%;
+  width: 1px;
+  background: rgba(255,255,255,0.10);
+  transform: translateX(-0.5px);
+  pointer-events: none;
+}
+
+.dashboardScreen .analysisDecision{
+  display: grid;
+  place-items: center;
+
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+
+  color: rgba(255,255,255,0.70);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  cursor: pointer;
+  transition: none;
+}
+
+.dashboardScreen .analysisDecision:hover{
+  background: transparent;
+  color: rgba(255,255,255,0.70);
+}
+
+.dashboardScreen .analysisDecision:active{
+  background: rgba(20,26,31,0.85);
+  color: rgba(255,255,255,1);
+}
+
+.dashboardScreen .analysisDecision:disabled{
+  opacity: 0.35;
+  cursor: default;
+}
+
+.dashboardScreen .analysisDecision:focus,
+.dashboardScreen .analysisDecision:focus-visible{
+  outline: none;
+}
+
+.dashboardScreen .analysisDecisionHeld{
+  justify-content: start;
+  padding-left: 48px;
+}
+
+.dashboardScreen .analysisDecisionActed{
+  justify-content: end;
+  padding-right: 48px;
+}
+
+.dashboardScreen .analysisEmpty{
+  margin-top: 8px;
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 0.6px;
+  opacity: 0.70;
+  user-select: none;
+  pointer-events: none;
+}
+/* =========================================================
+   iOS / small-height compression (no scroll)
+   Only spacing, keeps typography.
+   ========================================================= */
+@media (max-height: 760px){
+  .dashboardScreen .analysisHeader{ margin-top: 8px; }
+  .dashboardScreen .analysisBlock{ margin-top: 12px; }
+  .dashboardScreen .analysisBlockMain{ margin-top: 16px; }
+
+  .dashboardScreen .analysisUnresolved{ margin-top: 12px; }
+  .dashboardScreen .analysisUnresolvedCard{ padding: 12px; }
+  .dashboardScreen .analysisDecisionRow{ margin-top: 8px; }
+}
+/* =========================================================
+   PERIOD TOGGLE (7D / 30D) — minimal, report-consistent
+   ========================================================= */
+
+.dashboardScreen .analysisPeriodRow{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* override pointer-events:none from .analysisPeriod only for this row’s buttons */
+.dashboardScreen .periodToggle{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dashboardScreen .periodBtn{
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  color: rgba(255,255,255,0.60);
+  opacity: 0.35;
+  cursor: pointer;
+}
+
+.dashboardScreen .periodBtn.isActive{
+  opacity: 0.70;
+}

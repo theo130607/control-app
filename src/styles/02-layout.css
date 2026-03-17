@@ -1,0 +1,46 @@
+/* =========================================================
+   APP LAYOUT PRIMITIVES — device canvas + 8pt
+   ========================================================= */
+
+.screen{
+  min-height: 100vh;
+  min-height: 100svh;
+
+  padding:
+    calc(var(--space-24) + env(safe-area-inset-top))
+    calc(var(--space-24) + env(safe-area-inset-right))
+    calc(var(--space-24) + env(safe-area-inset-bottom))
+    calc(var(--space-24) + env(safe-area-inset-left));
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+
+  /* Device canvas (kills web-dashboard feel) */
+  max-width: 480px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding: var(--space-8) 0;
+}
+
+.topmeta, .topactions{
+  display:flex;
+  gap: var(--space-8);
+  align-items:center;
+}
+
+.syslabel{
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  letter-spacing: var(--ls-mono);
+  color: rgba(255,255,255,0.42);
+  text-transform: uppercase;
+  user-select: none;
+}

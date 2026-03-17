@@ -1,0 +1,58 @@
+@import url("https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap");
+
+/* =========================================================
+   GLOBAL BASE — hardened
+   ========================================================= */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body{
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body{
+  margin: 0;
+  font-family: var(--font-ui);
+  letter-spacing: var(--ls-tight);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  filter: brightness(1.35);
+}
+
+/* Remove web tap/selection artifacts */
+*{
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, input, textarea{
+  font-family: inherit;
+}
+
+/* Root stacking / overlay safety */
+body, #root{ isolation: isolate; }
+
+#root{
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+}
+/* Disable scroll globally */
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Prevent iOS bounce / overscroll */
+html {
+  overscroll-behavior: none;
+}

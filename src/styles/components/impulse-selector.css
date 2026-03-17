@@ -1,0 +1,74 @@
+/* =========================================================
+   IMPULSE SELECTOR (base styles)
+   ========================================================= */
+
+.panelRow{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.impulseReadout,
+.impulseInline{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px;
+
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.028);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+
+  cursor: pointer;
+  user-select: none;
+}
+
+.impulseReadout:hover,
+.impulseInline:hover{
+  background: rgba(255,255,255,0.035);
+}
+
+.impulseLabel{
+  opacity: 0.62;
+  letter-spacing: 1.4px;
+  font-size: 16px;
+}
+
+.impulseValue{
+  letter-spacing: 1.2px;
+}
+
+.impulseCaret{
+  opacity: 0.6;
+  transform: translateY(-1px);
+}
+
+.inlineMeta{ margin-top: 8px; }
+
+.impulsePicker{
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(0,0,0,0.25);
+  backdrop-filter: blur(10px);
+  max-width: 360px;
+}
+
+.impulseOption{
+  padding: 8px 8px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.impulseOption:hover{
+  background: rgba(255,255,255,0.05);
+}
+
+.impulseDivider{
+  height: 1px;
+  margin: 8px 0;
+  background: rgba(255,255,255,0.06);
+}

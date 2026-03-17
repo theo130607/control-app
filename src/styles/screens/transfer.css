@@ -1,0 +1,136 @@
+/* =========================================================
+   TRANSFER — CONTROL FIELD (NO DIM)
+   Pure state. No timeline. No forced exit.
+   ========================================================= */
+
+.transferState{
+  position: relative;
+  height: 100svh;
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(255,255,255,0.025) 0%,
+      rgba(255,255,255,0.012) 14%,
+      rgba(0,0,0,0) 34%
+    ),
+    var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+.transferField{
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.transferCore,
+.transferCoreGlow{
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+}
+
+.transferCore{
+  width: 14px;
+  height: 14px;
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(255,255,255,0.98) 0%,
+      rgba(255,255,255,0.94) 42%,
+      rgba(255,255,255,0.78) 68%,
+      rgba(255,255,255,0) 100%
+    );
+  box-shadow:
+    0 0 10px rgba(255,255,255,0.24),
+    0 0 22px rgba(255,255,255,0.12);
+
+  animation: transferCorePulse 4.2s ease-in-out infinite;
+  will-change: transform, opacity, filter;
+}
+
+.transferCoreGlow--inner{
+  width: 92px;
+  height: 92px;
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(255,255,255,0.17) 0%,
+      rgba(255,255,255,0.08) 28%,
+      rgba(210,228,255,0.045) 48%,
+      rgba(0,0,0,0) 74%
+    );
+  filter: blur(8px);
+  opacity: 0.72;
+
+  animation: transferGlowPulseInner 4.2s ease-in-out infinite;
+}
+
+.transferCoreGlow--outer{
+  width: 240px;
+  height: 240px;
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(216,230,255,0.06) 0%,
+      rgba(216,230,255,0.032) 26%,
+      rgba(216,230,255,0.015) 42%,
+      rgba(0,0,0,0) 72%
+    );
+  filter: blur(18px);
+  opacity: 0.48;
+
+  animation: transferGlowPulseOuter 4.2s ease-in-out infinite;
+}
+
+/* Blocks ALL touch/click input */
+.transferInputBlocker{
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  pointer-events: all;
+  z-index: 20;
+}
+
+/* =========================
+   ANIMATION
+   ========================= */
+
+@keyframes transferCorePulse{
+  0%, 100%{
+    transform: translate(-50%, -50%) scale(0.96);
+    opacity: 0.9;
+  }
+  50%{
+    transform: translate(-50%, -50%) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes transferGlowPulseInner{
+  0%, 100%{
+    transform: translate(-50%, -50%) scale(0.94);
+    opacity: 0.52;
+  }
+  50%{
+    transform: translate(-50%, -50%) scale(1.06);
+    opacity: 0.86;
+  }
+}
+
+@keyframes transferGlowPulseOuter{
+  0%, 100%{
+    transform: translate(-50%, -50%) scale(0.98);
+    opacity: 0.34;
+  }
+  50%{
+    transform: translate(-50%, -50%) scale(1.04);
+    opacity: 0.56;
+  }
+}

@@ -1,0 +1,398 @@
+/* =========================================================
+   OPEN SESSIONS — quiet stack protocol room
+   Resting stack geometry remains unchanged.
+   Faster resolve pass: clear, dry, controlled.
+   ========================================================= */
+
+.screen.openSessionsScreen{
+  min-height: 100svh;
+  overflow: hidden;
+  position: relative;
+  padding-bottom: 16px;
+
+  --content-x: 24px;
+  --card-radius: 3px;
+
+  --stack-width: 90%;
+
+  --card-bg: #181818;
+  --card-line: #232323;
+
+  --edge1-bg: #151515;
+  --edge2-bg: #121212;
+  --edge3-bg: #0F0F0F;
+
+  --edge1-line: #1D1D1D;
+  --edge2-line: #191919;
+  --edge3-line: #151515;
+
+  --stack-lift: 22px;
+
+  --edge1-top: calc(8px - var(--stack-lift));
+  --edge2-top: calc(13px - var(--stack-lift));
+  --edge3-top: calc(17px - var(--stack-lift));
+
+  --stack-bottom-space: 20px;
+  --edge-clip-top: 24px;
+
+  --resolve-ms: 155ms;
+  --resolve-ease: cubic-bezier(0.24, 0.72, 0.32, 1);
+
+  --top-exit-y: 7px;
+  --top-exit-scale: 1;
+  --top-exit-opacity: 0.01;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.screen.openSessionsScreen .analysisHeader{
+  padding-top: calc(24px + env(safe-area-inset-top));
+  padding-left: var(--content-x);
+  padding-right: var(--content-x);
+  margin-top: 48px;
+
+  display: grid;
+  gap: 0px;
+}
+
+.screen.openSessionsScreen .analysisTitle{
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+.screen.openSessionsScreen .analysisPeriod{
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  opacity: 1;
+}
+
+.screen.openSessionsScreen .analysisEmpty{
+  padding-left: var(--content-x);
+  padding-right: var(--content-x);
+  margin-top: 24px;
+
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  opacity: 0.35;
+}
+
+/* =========================================================
+   STACK POSITION
+   ========================================================= */
+
+.screen.openSessionsScreen .eventStackContainer{
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 32vh;
+
+  padding-left: var(--content-x);
+  padding-right: var(--content-x);
+}
+
+.screen.openSessionsScreen .eventStackInner{
+  position: relative;
+  width: var(--stack-width);
+  margin-left: auto;
+  margin-right: auto;
+  overflow: visible;
+  padding-bottom: var(--stack-bottom-space);
+}
+
+/* =========================================================
+   CARD TYPOGRAPHY
+   ========================================================= */
+
+.screen.openSessionsScreen .openPrimary{
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  opacity: 0.82;
+}
+
+.screen.openSessionsScreen .openMeta{
+  margin-top: 10px;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0.58;
+}
+
+.screen.openSessionsScreen .openLock{
+  margin-top: 6px;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  opacity: 0.45;
+}
+
+.screen.openSessionsScreen .openLockLabel{
+  white-space: nowrap;
+}
+
+.screen.openSessionsScreen .openLockTime{
+  display: inline-block;
+  width: 5ch;
+  text-align: left;
+  white-space: nowrap;
+
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: inherit;
+}
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+
+.screen.openSessionsScreen .openActions{
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.screen.openSessionsScreen .openAction{
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.82);
+
+  cursor: pointer;
+  transform: translate3d(0, 0, 0);
+
+  transition:
+    transform 80ms ease,
+    opacity 80ms ease,
+    color 100ms ease;
+}
+
+.screen.openSessionsScreen .openActions .openAction:first-of-type{
+  justify-self: end;
+  padding-right: 12px;
+}
+
+.screen.openSessionsScreen .openActions .openAction:last-of-type{
+  justify-self: start;
+  padding-left: 12px;
+}
+
+.screen.openSessionsScreen .openSep{
+  opacity: 0.22;
+  user-select: none;
+  justify-self: center;
+  transition: opacity 100ms ease;
+}
+
+.screen.openSessionsScreen .openAction:active{
+  transform: scale(0.985);
+  opacity: 0.72;
+}
+
+.screen.openSessionsScreen .openAction:disabled{
+  opacity: 0.28;
+  cursor: default;
+  pointer-events: none;
+}
+
+.screen.openSessionsScreen .openAction:disabled:first-of-type{
+  padding-right: 12px;
+}
+
+.screen.openSessionsScreen .openAction:disabled:last-of-type{
+  padding-left: 12px;
+}
+
+/* =========================================================
+   STACK LAYERS
+   Resting state intentionally matches established geometry.
+   ========================================================= */
+
+.screen.openSessionsScreen .eventStackInner .openCard,
+.screen.openSessionsScreen .eventStackInner .edge2,
+.screen.openSessionsScreen .eventStackInner .edge3{
+  box-sizing: border-box;
+  border-radius: var(--card-radius);
+}
+
+.screen.openSessionsScreen .eventStackInner .openCardTop{
+  position: relative;
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  width: 100%;
+  background: var(--card-bg);
+  outline: 1px solid var(--card-line);
+  outline-offset: -1px;
+  box-shadow: none;
+
+  padding-top: 24px;
+  padding-bottom: 24px;
+
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  overflow: hidden;
+  will-change: transform, opacity;
+
+  transition:
+    transform 145ms cubic-bezier(0.24, 0.72, 0.32, 1),
+    opacity 130ms ease,
+    outline-color 100ms ease;
+}
+
+.screen.openSessionsScreen .eventStackInner .openCardNext{
+  position: absolute;
+  z-index: 2;
+  top: var(--edge1-top);
+  left: 2%;
+  right: 2%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  background: var(--edge1-bg);
+  outline: 1px solid var(--edge1-line);
+  outline-offset: -1px;
+
+  padding-top: 24px;
+  padding-bottom: 24px;
+
+  clip-path: inset(var(--edge-clip-top) 0 0 0 round var(--card-radius));
+  opacity: 1;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  will-change: top, left, right, clip-path;
+
+  transition:
+    top 150ms cubic-bezier(0.24, 0.72, 0.32, 1),
+    left 155ms cubic-bezier(0.24, 0.72, 0.32, 1),
+    right 155ms cubic-bezier(0.24, 0.72, 0.32, 1),
+    clip-path 155ms cubic-bezier(0.24, 0.72, 0.32, 1),
+    background-color 100ms ease,
+    outline-color 100ms ease;
+}
+
+.screen.openSessionsScreen .eventStackInner .openCardNext .openPrimary,
+.screen.openSessionsScreen .eventStackInner .openCardNext .openMeta{
+  opacity: 1;
+}
+
+.screen.openSessionsScreen .eventStackInner .edge2,
+.screen.openSessionsScreen .eventStackInner .edge3{
+  position: absolute;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+
+  outline-offset: -1px;
+  clip-path: inset(var(--edge-clip-top) 0 0 0 round var(--card-radius));
+  will-change: top, opacity;
+
+  transition:
+    top var(--resolve-ms) var(--resolve-ease),
+    opacity 100ms ease;
+}
+
+.screen.openSessionsScreen .eventStackInner .edge2{
+  z-index: 1;
+  top: var(--edge2-top);
+  left: 4%;
+  right: 4%;
+  background: var(--edge2-bg);
+  outline: 1px solid var(--edge2-line);
+}
+
+.screen.openSessionsScreen .eventStackInner .edge3{
+  z-index: 0;
+  top: var(--edge3-top);
+  left: 6%;
+  right: 6%;
+  background: var(--edge3-bg);
+  outline: 1px solid var(--edge3-line);
+}
+
+/* =========================================================
+   RESOLVE STATE
+   Only fires after direct click on RESISTED / GAVE IN.
+   ========================================================= */
+
+.screen.openSessionsScreen .eventStackInner.isResolving .openCardTop{
+  transform: translate3d(0, var(--top-exit-y), 0) scale(var(--top-exit-scale));
+  opacity: var(--top-exit-opacity);
+  pointer-events: none;
+}
+
+.screen.openSessionsScreen .eventStackInner.isResolving.hasNext .openCardNext{
+  top: 0;
+  left: 0;
+  right: 0;
+
+  background: var(--card-bg);
+  outline-color: var(--card-line);
+  clip-path: inset(0 0 0 0 round var(--card-radius));
+  opacity: 1;
+}
+
+/* Rear layers move only minimally so the transition stays clean */
+.screen.openSessionsScreen .eventStackInner.isResolving.hasEdge2 .edge2{
+  top: calc(var(--edge2-top) - 3px);
+}
+
+.screen.openSessionsScreen .eventStackInner.isResolving.hasEdge3 .edge3{
+  top: calc(var(--edge3-top) - 2px);
+}
+
+/* Outcome emphasis stays subtle */
+.screen.openSessionsScreen .eventStackInner.isResolving.isHeld .openActionLose{
+  opacity: 0.22;
+}
+
+.screen.openSessionsScreen .eventStackInner.isResolving.isHeld .openActionHold{
+  opacity: 0.72;
+}
+
+.screen.openSessionsScreen .eventStackInner.isResolving.isLost .openActionLose{
+  opacity: 0.72;
+}
+
+.screen.openSessionsScreen .eventStackInner.isResolving.isLost .openActionHold{
+  opacity: 0.22;
+}
+
+.screen.openSessionsScreen .eventStackInner.isResolving .openSep{
+  opacity: 0.12;
+}

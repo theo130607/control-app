@@ -1,0 +1,51 @@
+/* =========================================================
+   THEME TOKENS — HARDENED (stoic / instrument)
+   ========================================================= */
+
+:root{
+  /* Core */
+  --bg: #121212;
+  --fg: rgba(255,255,255,0.92);
+
+  /* Text */
+  --text: var(--fg);
+  --muted: rgba(255,255,255,0.55);
+  --muted2: rgba(255,255,255,0.40);
+
+--surface: rgba(255,255,255,0.06);
+--surface2: rgba(255,255,255,0.09);
+
+--border: rgba(255,255,255,0.12);
+--border2: rgba(255,255,255,0.16);
+--divider: rgba(255,255,255,0.12);
+
+  /* No shadows by default (SaaS killer) */
+  --shadow: none;
+
+  /* Radius: smaller, less "cardy" */
+  --radius: 8px;
+
+  /* Fonts */
+  --font-ui: "Rajdhani", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* 8-pt spacing scale */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+
+  /* Typography scale (global, minimal) */
+  --text-12: 12px;
+  --text-14: 14px;
+  --text-16: 16px;
+  --text-24: 24px;
+  --text-32: 32px;
+
+  --ls-tight: 0.2px;
+  --ls-wide: 1px;
+  --ls-mono: 1.8px;
+}

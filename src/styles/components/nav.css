@@ -1,0 +1,49 @@
+/* =========================================================
+   TOP NAV BUTTON — system label style (shared)
+   Matches Control Panel "ANALYSE" button
+   ========================================================= */
+
+.topNavBtn{
+  position: absolute;
+  top: calc(40px + env(safe-area-inset-top)) !important;
+  right: calc(24px + env(safe-area-inset-right));
+  z-index: 20;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border-radius: 0 !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 11px !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  color: rgba(255,255,255,0.60);
+  cursor: pointer;
+
+  transition: color 120ms ease;
+}
+.topNavBtn:active,
+.topNavBtnLeft:active,
+.topNavBtnRight:active{
+  color: rgba(255,255,255,0.85) !important;
+}
+
+@media (hover: hover){
+  .topNavBtn:hover{ color: rgba(255,255,255,0.60); }
+}
+
+/* LEFT variant: same offsets, mirrored */
+.topNavBtnLeft{
+  left: calc(24px + env(safe-area-inset-left));
+  right: auto !important;
+}

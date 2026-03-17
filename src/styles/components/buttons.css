@@ -1,0 +1,75 @@
+/* =========================================================
+   BUTTONS — instrument style (no SaaS)
+   ========================================================= */
+
+.btn{
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+
+  border-radius: 8px;
+  padding: var(--space-8) var(--space-16);
+
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: var(--text-12);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  /* No "webby" easing */
+  transition: opacity 120ms linear, border-color 120ms linear;
+}
+
+/* Primary = slightly denser surface, not brighter glow */
+.btnPrimary{
+  background: var(--surface2);
+  border-color: var(--border2);
+  color: rgba(255,255,255,0.95);
+}
+
+/* Outline */
+.btnOutline{
+  background: transparent;
+  border-color: var(--border2);
+  color: rgba(255,255,255,0.82);
+}
+
+/* Danger removed (red drama) — keep class but neutralize */
+.btnDanger{
+  background: transparent;
+  border-color: var(--border2);
+  color: rgba(255,255,255,0.82);
+}
+
+/* Small */
+.btnSm{
+  padding: var(--space-8) var(--space-16);
+  font-size: var(--text-12);
+}
+
+/* Nav button */
+.btn-nav{
+  width: auto;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: rgba(255,255,255,0.85);
+
+  padding: var(--space-8) var(--space-16);
+  border-radius: 8px;
+
+  font-family: var(--font-mono);
+  font-size: var(--text-14);
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  text-transform: uppercase;
+
+  box-shadow: none;
+  opacity: 0.90;
+}
+
+/* Optional: no hover emphasis on touch devices */
+@media (hover: hover){
+  .btn:hover{ opacity: 0.92; }
+}
